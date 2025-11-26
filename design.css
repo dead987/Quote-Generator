@@ -1,0 +1,248 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
+
+:root {
+--bg-gradient: radial-gradient(circle at top, #151e33 0%, #050814 55%, #020309 100%);
+--accent: #7b5cff;
+--accent-soft: rgba(123, 92, 255, 0.35);
+--accent-strong: #b38cff;
+--text-main: #edf1ff;
+--text-muted: #8f9bb8;
+--danger: #ff6b6b;
+--radius-xl: 24px;
+--radius-pill: 999px;
+--shadow-soft: 0 22px 45px rgba(0, 0, 0, 0.55);
+--border-subtle: rgba(255, 255, 255, 0.08);
+--glass-bg: rgba(13, 18, 40, 0.9);
+}
+
+/* Reset-ish */
+*,
+*::before,
+*::after {
+box-sizing: border-box;
+}
+
+body {
+font-family: "Poppins", sans-serif;
+min-height: 100vh;
+margin: 0;
+display: flex;
+justify-content: center;
+align-items: center;
+background: var(--bg-gradient);
+color: var(--text-main);
+padding: 1.5rem;
+}
+
+/* Main card */
+.container {
+position: relative;
+width: 100%;
+max-width: 520px;
+padding: 2.4rem 2.2rem 2.1rem;
+border-radius: var(--radius-xl);
+background: var(--glass-bg);
+border: 1px solid var(--border-subtle);
+box-shadow: var(--shadow-soft);
+backdrop-filter: blur(22px) saturate(160%);
+-webkit-backdrop-filter: blur(22px) saturate(160%);
+text-align: left;
+overflow: hidden;
+}
+
+/* Accent glow blobs */
+.container::before,
+.container::after {
+content: "";
+position: absolute;
+border-radius: 50%;
+filter: blur(40px);
+opacity: 0.85;
+pointer-events: none;
+z-index: -1;
+}
+
+.container::before {
+width: 220px;
+height: 220px;
+background: radial-gradient(circle, var(--accent-soft), transparent 65%);
+top: -80px;
+right: -60px;
+}
+
+.container::after {
+width: 180px;
+height: 180px;
+background: radial-gradient(circle, rgba(0, 230, 180, 0.45), transparent 65%);
+bottom: -60px;
+left: -40px;
+}
+
+/* Header */
+h1 {
+margin: 0 0 1.4rem;
+font-size: 1.5rem;
+font-weight: 600;
+letter-spacing: 0.03em;
+color: var(--text-main);
+display: flex;
+align-items: center;
+gap: 0.5rem;
+}
+
+h1::before {
+content: "●";
+font-size: 0.7rem;
+color: var(--accent-strong);
+text-shadow: 0 0 14px var(--accent-strong);
+}
+
+/* Quote box */
+.quote-box {
+position: relative;
+margin-bottom: 2rem;
+padding: 1.6rem 1.6rem 1.4rem;
+border-radius: 18px;
+background: linear-gradient(
+135deg,
+rgba(17, 24, 52, 0.96),
+rgba(11, 16, 36, 0.96)
+);
+border: 1px solid rgba(255, 255, 255, 0.04);
+box-shadow:
+0 18px 38px rgba(0, 0, 0, 0.65),
+0 0 0 1px rgba(255, 255, 255, 0.03);
+display: flex;
+flex-direction: column;
+justify-content: center;
+min-height: 120px;
+}
+
+/* Quotation mark accent */
+.quote-box::before {
+content: "“";
+position: absolute;
+top: 10px;
+right: 18px;
+font-size: 3.4rem;
+font-weight: 700;
+color: rgba(123, 92, 255, 0.16);
+}
+
+/* Quote text */
+#quote {
+font-size: 1.18rem;
+line-height: 1.6;
+font-weight: 400;
+color: var(--text-main);
+margin: 0 0 0.9rem;
+}
+
+/* Author */
+#author {
+font-size: 0.9rem;
+font-weight: 500;
+color: var(--text-muted);
+text-transform: uppercase;
+letter-spacing: 0.16em;
+}
+
+/* Button */
+button {
+position: relative;
+display: inline-flex;
+align-items: center;
+justify-content: center;
+gap: 0.45rem;
+background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+color: #ffffff;
+border: none;
+padding: 0.85rem 1.8rem;
+border-radius: var(--radius-pill);
+font-size: 0.96rem;
+font-weight: 500;
+cursor: pointer;
+outline: none;
+box-shadow:
+0 14px 28px rgba(0, 0, 0, 0.65),
+0 0 0 1px rgba(255, 255, 255, 0.08);
+transition:
+transform 0.18s ease,
+box-shadow 0.18s ease,
+filter 0.18s ease,
+background 0.18s ease;
+}
+
+/* Button “spark” indicator */
+button::before {
+content: "";
+width: 8px;
+height: 8px;
+border-radius: 50%;
+background: #ffffff;
+box-shadow:
+0 0 0 6px rgba(255, 255, 255, 0.16),
+0 0 18px rgba(255, 255, 255, 0.65);
+}
+
+/* Button hover / active / disabled */
+button:hover {
+transform: translateY(-1px) scale(1.01);
+box-shadow:
+0 18px 40px rgba(0, 0, 0, 0.8),
+0 0 0 1px rgba(255, 255, 255, 0.1);
+filter: brightness(1.04);
+}
+
+button:active {
+transform: translateY(1px) scale(0.99);
+box-shadow:
+0 10px 24px rgba(0, 0, 0, 0.7),
+0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+button:disabled {
+background: linear-gradient(
+135deg,
+rgba(123, 92, 255, 0.35),
+rgba(179, 140, 255, 0.25)
+);
+color: rgba(255, 255, 255, 0.8);
+cursor: not-allowed;
+box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06);
+transform: none;
+filter: grayscale(0.1);
+}
+
+/* Error state */
+.error {
+margin-top: 0.85rem;
+color: var(--danger);
+font-weight: 500;
+font-size: 0.9rem;
+}
+
+/* Responsiveness */
+@media (max-width: 480px) {
+.container {
+padding: 1.9rem 1.5rem 1.8rem;
+border-radius: 20px;
+}
+
+h1 {
+font-size: 1.35rem;
+}
+
+#quote {
+font-size: 1.05rem;
+}
+
+#author {
+font-size: 0.82rem;
+}
+
+button {
+width: 100%;
+justify-content: center;
+}
+}
